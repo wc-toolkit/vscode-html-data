@@ -30,7 +30,10 @@
   },
   "author": "",
   "license": "MIT",
-  "repository": "https://github.com/wc-toolkit/vscode-html-data",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wc-toolkit/vscode-html-data.git"
+  },
   "homepage": "https://github.com/wc-toolkit/vscode-html-data#readme",
   "bugs": {
     "url": "https://github.com/wc-toolkit/vscode-html-data/issues"
