@@ -3,7 +3,7 @@ import { generateVsCodeCustomElementData } from "./data-file-generator.js";
 
 export function customElementVsCodePlugin(params: Options = {}) {
   return {
-    name: "custom-element-vs-code-integration",
+    name: "vscode-html-data",
     packageLinkPhase({ customElementsManifest }: CemAnalyzerParams) {
       generateVsCodeCustomElementData(customElementsManifest, params);
     },

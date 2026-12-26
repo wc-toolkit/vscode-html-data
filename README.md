@@ -16,13 +16,13 @@ This package includes two ways to generate the custom data config file:
 ### Install
 
 ```bash
-npm i -D custom-element-vs-code-integration
+npm i -D vscode-html-data
 ```
 
 ### Build Pipeline
 
 ```js
-import { generateVsCodeCustomElementData } from "custom-element-vs-code-integration";
+import { generateVsCodeCustomElementData } from "vscode-html-data";
 import manifest from "./path/to/custom-elements.json";
 
 const options = {...};
@@ -44,7 +44,7 @@ Ensure the following steps have been taken in your component library prior to us
 ```js
 // custom-elements-manifest.config.js
 
-import { customElementVsCodePlugin } from "custom-element-vs-code-integration";
+import { customElementVsCodePlugin } from "vscode-html-data";
 
 const options = {...};
 

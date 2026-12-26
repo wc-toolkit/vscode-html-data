@@ -22,13 +22,13 @@ export function generateVsCodeCustomElementData(
 ) {
   if (options?.skip) {
     logYellow(
-      "[custom-element-vs-code-integration] - Skipped",
+      "[vscode-html-data] - Skipped",
       options?.hideLogs,
     );
     return;
   }
   log(
-    "[custom-element-vs-code-integration] - Updating Custom Elements Manifest...",
+    "[vscode-html-data] - Updating Custom Elements Manifest...",
     options?.hideLogs,
   );
 
@@ -39,7 +39,7 @@ export function generateVsCodeCustomElementData(
   ).filter((x) => x.tagName);
 
   if (!components.length) {
-    logRed("[custom-element-vs-code-integration] - No components found.");
+    logRed("[vscode-html-data] - No components found.");
     return;
   }
 
