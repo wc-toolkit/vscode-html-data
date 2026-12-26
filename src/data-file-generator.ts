@@ -6,25 +6,22 @@ import {
   logRed,
   logYellow,
   saveFile,
-} from "../../../tools/integrations";
+} from "./tools/integrations";
 import {
   getCssPartList,
   getCssPropertyList,
   getTagList,
 } from "./cem-utilities.js";
 import type { Options, Tag, VsCssProperty } from "./types";
-import { getComponents, type CEM } from "../../../tools/cem-utils";
-import { updateConfig } from "../../../tools/configurations";
+import { getComponents, type CEM } from "./tools/cem-utils";
+import { updateConfig } from "./tools/configurations";
 
 export function generateVsCodeCustomElementData(
   customElementsManifest: CEM,
   options: Options,
 ) {
   if (options?.skip) {
-    logYellow(
-      "[vscode-html-data] - Skipped",
-      options?.hideLogs,
-    );
+    logYellow("[vscode-html-data] - Skipped", options?.hideLogs);
     return;
   }
   log(

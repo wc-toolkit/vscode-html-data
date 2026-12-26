@@ -1,5 +1,5 @@
-import type { BaseOptions } from "../../../tools/configurations";
-import type { CEM } from "../../../tools/cem-utils";
+import type { BaseOptions } from "./tools/configurations";
+import type { CEM } from "./tools/cem-utils";
 
 export interface Options extends BaseOptions {
   /** Name of the file with you component's custom HTML data */

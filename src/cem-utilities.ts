@@ -1,8 +1,8 @@
-import type { Component } from "../../../tools/cem-utils";
+import type { Component } from "./tools/cem-utils";
 import {
   getAttributeValueOptions,
   getComponentDetailsTemplate,
-} from "../../../tools/cem-utils";
+} from "./tools/cem-utils";
 import type {
   CssSet,
   CssValue,
@@ -13,7 +13,7 @@ import type {
   VsCssProperty,
 } from "./types";
 import type * as schema from "custom-elements-manifest/schema";
-import { toKebabCase } from "../../../tools/utilities";
+import { toKebabCase } from "./tools/utilities";
 
 export function getCssPropertyList(
   components: Component[],

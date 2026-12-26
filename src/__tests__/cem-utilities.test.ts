@@ -8,11 +8,11 @@ import {
 import { component, customElementsManifest } from "./test-data.js";
 import { Reference } from "../types.js";
 import { getOptions } from "../data-file-generator.js";
-import { updateConfig } from "../../../../tools/configurations/src/config.js";
+import { updateConfig } from "../tools/configurations/src/config.js";
 import {
   getComponentMethods,
   getComponents,
-} from "../../../../tools/cem-utils/index.js";
+} from "../tools/cem-utils/index.js";
 
 describe("getCssValues", () => {
   test("given a string with comma separated values, it should return an array of CSS Value objects", () => {
