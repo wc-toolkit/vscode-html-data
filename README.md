@@ -298,6 +298,20 @@ If no value is provided, the plugin will use the `summary` property and then fal
  * /
 ````
 
+### Links and Custom Tags in Descriptions
+
+Custom JSDoc tags (such as `@reference`) are not shown in the editor. To show a link in the autocomplete bubble, add it to the description instead of the `@summary`, since the description supports multiple lines and markdown.
+
+```js
+/**
+ * Radio groups group multiple radios so they function as a single form control.
+ *
+ * [Documentation](https://my-docsite.com/radio-group)
+ */
+```
+
+For links that should appear in the references section of the popup, use the [References](#references) option instead.
+
 ## Slot Documentation
 
 Slot information will display with the element description during autocompletion or when hovered over. This section can be hidden by setting `hideSlotDocs` to `true` in the config.
