@@ -119,14 +119,17 @@ function getCssPropertyDocs(properties: schema.CssCustomProperty[]) {
   return properties
     ?.map(
       (prop) =>
-        `- **${prop.name}** - ${prop.description} _(default: ${prop.default})_`,
+        `- **${prop.name}**${prop.description ? ` - ${prop.description}` : ""}${prop.default ? ` _(default: ${prop.default})_` : ""}`,
     )
     .join("\n");
 }
 
 function getCssPartsDocs(parts: schema.CssPart[]) {
   return parts
-    ?.map((part) => `- **${part.name}** - ${part.description}`)
+    ?.map(
+      (part) =>
+        `- **${part.name}**${part.description ? ` - ${part.description}` : ""}`,
+    )
     .join("\n");
 }
 
@@ -134,9 +137,7 @@ function getSlotDocs(slots: schema.Slot[]) {
   return slots
     ?.map(
       (slot) =>
-        `- ${slot.name ? `**${slot.name}**` : "_default_"} - ${
-          slot.description
-        }`,
+        `- ${slot.name ? `**${slot.name}**` : "_default_"}${slot.description ? ` - ${slot.description}` : ""}`,
     )
     .join("\n");
 }

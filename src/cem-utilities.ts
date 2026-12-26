@@ -1,8 +1,5 @@
 import type { Component } from "./tools/cem-utils";
-import {
-  getAttributeValueOptions,
-  getComponentDetailsTemplate,
-} from "./tools/cem-utils";
+import { EXCLUDED_TYPES, getComponentDetailsTemplate } from "./tools/cem-utils";
 import type {
   CssSet,
   CssValue,
@@ -75,21 +72,45 @@ export function getValueSet(value: string, cssSets?: CssSet[]): CssValue[] {
         name: getCssNameValue(x),
       };
     } else {
-      x.name = getCssNameValue(x.name);
-      return x;
+      return { ...x, name: getCssNameValue(x.name) };
     }
   });
 }
 
 export function getCssValues(value: string): CssValue[] {
-  return value
-    ? (value.includes("|") ? value.split("|") : value.split(",")).map((x) => {
-        const propName = x.trim();
-        return {
-          name: getCssNameValue(propName),
-        };
-      })
-    : [];
+  return getLiteralValues(value).map((x) => ({ name: getCssNameValue(x) }));
+}
+
+/**
+ * Returns the literal values of a type (ex: `'primary' | 'secondary'` or `--a|4px`).
+ * Returns an empty array for types that are not a list of literals, such as `string` or `Size`.
+ * @param typeText the type text from the Custom Elements Manifest
+ */
+export function getLiteralValues(typeText?: string): string[] {
+  if (!typeText) {
+    return [];
+  }
+
+  const separator = typeText.includes("|") ? "|" : ",";
+  const members = typeText.split(separator).map((x) => x.trim());
+  const values: string[] = [];
+
+  for (const member of members) {
+    const quoted = member.match(/^(['"])(.*)\1$/);
+    if (quoted) {
+      values.push(quoted[2]);
+    } else if (
+      members.length === 1 ||
+      EXCLUDED_TYPES.includes(member) ||
+      !/^[^\s<>()[\]{}:;,'"]+$/.test(member)
+    ) {
+      return [];
+    } else {
+      values.push(member);
+    }
+  }
+
+  return values;
 }
 
 function getCssNameValue(value: string) {
@@ -136,14 +157,12 @@ export function getComponentAttributes(
 
 export function getAttributeValues(
   attr: schema.Attribute,
-  typesSrc?: string,
+  typesSrc = "type",
 ): Value[] {
-  const options = getAttributeValueOptions(attr, typesSrc);
-  return (
-    options?.map((option) => {
-      return {
-        name: option,
-      };
-    }) || []
-  );
+  const typeText = (attr as any)[typesSrc]?.text || attr.type?.text;
+  return getLiteralValues(typeText).map((option) => {
+    return {
+      name: option,
+    };
+  });
 }
