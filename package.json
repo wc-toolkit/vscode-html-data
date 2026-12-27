@@ -1,5 +1,5 @@
 {
-  "name": "vscode-html-data",
+  "name": "@wc-toolkit/vscode-html-data",
   "version": "1.0.0",
   "description": "Tools for integrating web components/custom elements into VS Code",
   "main": "./dist/index.cjs",
